@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="知乎选哪边：把矛盾的长回答拆成可核对的主张、条件与代价，按你的情况重排，每条结论都能回到答主原文。">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<title>知乎选哪边 · 把矛盾的回答，变成可核对的决策</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* 首页专属样式 */
+.hero{padding-top:24px}
+.hero h1{max-width:18ch}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0}
+.value-card{padding:28px 26px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(10,37,64,.03)}
+.value-card .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:700;margin-bottom:16px}
+.value-card h3{font-size:17px;font-weight:630;margin:0 0 10px;letter-spacing:-.01em}
+.value-card p{font-size:14px;color:var(--muted);line-height:1.8;margin:0}
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scene-card{display:block;padding:30px 28px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.scene-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.scene-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(99,91,255,.12);border-color:rgba(99,91,255,.35)}
+.scene-card .tagline{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.scene-card h3{font-size:22px;font-weight:630;letter-spacing:-.02em;margin:0 0 12px}
+.scene-card p{font-size:14px;color:var(--muted);line-height:1.8;margin:0 0 20px}
+.scene-card .meta{display:flex;gap:18px;font-size:13px;color:var(--faint)}
+.scene-card .meta b{color:var(--ink);font-weight:650}
+.scene-card .go{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:14px;font-weight:600;color:var(--accent)}
+.cta-band{margin-top:80px;padding:48px 44px;border-radius:16px;background:linear-gradient(120deg,#f3f5ff,#eaf8fb);border:1px solid rgba(99,91,255,.14);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-band h2{font-size:28px;margin:0 0 10px}
+.cta-band p{font-size:14.5px;color:var(--muted);margin:0;max-width:560px;line-height:1.8}
+section{padding-top:76px}
+@media(max-width:760px){
+  .value-grid,.scene-grid{grid-template-columns:1fr}
+  .cta-band{padding:32px 24px;margin-top:56px}
+  .cta-band h2{font-size:23px}
+}
+</style>
+</head>
+<body data-page="home">
+<div class="wrap">
+  <div class="topnav">
+    <span class="brand"><img src="assets/logo.svg" alt="" width="26" height="26">知乎选哪边</span>
+    <nav><a href="index.html" class="current" aria-current="page">首页</a><a href="demo.html">开始体验</a><a href="lab.html">自由输入</a><a href="how.html">如何运作</a><a href="https://github.com/xuxihan612/zhihu-choice-demo" target="_blank" rel="noreferrer">GitHub</a></nav>
+  </div>
+
+  <header>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Decision Atlas · 知乎选哪边</p>
+        <h1>收藏了几十个回答，<br>还是不敢下手？</h1>
+        <p class="lede">知乎上同一个问题有上百条回答，高赞的常常互相矛盾。不是有人错了，是每个人说的条件不同——而答主很少交代自己的条件。我们把这条断掉的路接上。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="demo.html">开始体验 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="how.html">看看它如何运作</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="决策光谱：从消费决策到人生选择，同一套结构">
+          <defs>
+            <linearGradient id="sp" x1="70" y1="260" x2="385" y2="70" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#635bff"/><stop offset=".5" stop-color="#7b6cff"/><stop offset="1" stop-color="#00a8c8"/>
+            </linearGradient>
+            <linearGradient id="wash" x1="0" y1="0" x2="460" y2="320" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f4f5ff"/><stop offset="1" stop-color="#eaf9fb"/>
+            </linearGradient>
+            <linearGradient id="band" x1="70" y1="260" x2="385" y2="70" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#635bff" stop-opacity=".18"/><stop offset=".5" stop-color="#7b6cff" stop-opacity=".12"/><stop offset="1" stop-color="#00a8c8" stop-opacity=".18"/>
+            </linearGradient>
+            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+          </defs>
+          <rect width="460" height="320" rx="18" fill="url(#wash)"/>
+          <g fill="#b9c2d6" opacity=".5">
+            <circle cx="70" cy="70" r="1.5"/><circle cx="130" cy="70" r="1.5"/><circle cx="190" cy="70" r="1.5"/><circle cx="250" cy="70" r="1.5"/><circle cx="310" cy="70" r="1.5"/><circle cx="370" cy="70" r="1.5"/>
+            <circle cx="70" cy="135" r="1.5"/><circle cx="130" cy="135" r="1.5"/><circle cx="190" cy="135" r="1.5"/><circle cx="250" cy="135" r="1.5"/><circle cx="310" cy="135" r="1.5"/><circle cx="370" cy="135" r="1.5"/>
+            <circle cx="70" cy="200" r="1.5"/><circle cx="130" cy="200" r="1.5"/><circle cx="190" cy="200" r="1.5"/><circle cx="250" cy="200" r="1.5"/><circle cx="310" cy="200" r="1.5"/><circle cx="370" cy="200" r="1.5"/>
+            <circle cx="70" cy="265" r="1.5"/><circle cx="130" cy="265" r="1.5"/><circle cx="190" cy="265" r="1.5"/><circle cx="250" cy="265" r="1.5"/><circle cx="310" cy="265" r="1.5"/><circle cx="370" cy="265" r="1.5"/>
+          </g>
+          <path d="M80 252 C 170 252 172 104 248 104 S 318 104 372 78" stroke="url(#band)" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <path d="M80 252 C 170 252 172 104 248 104 S 318 104 372 78" stroke="url(#sp)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <circle cx="80" cy="252" r="13" fill="#635bff" opacity=".28" filter="url(#glow)"/>
+          <circle cx="372" cy="78" r="13" fill="#00a8c8" opacity=".28" filter="url(#glow)"/>
+          <circle cx="80" cy="252" r="8.5" fill="#fff" stroke="#635bff" stroke-width="3.2"/>
+          <circle cx="372" cy="78" r="8.5" fill="#fff" stroke="#00a8c8" stroke-width="3.2"/>
+          <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+            <rect x="34" y="272" width="92" height="30" rx="8" fill="#fff" opacity=".92"/>
+            <text x="80" y="292" text-anchor="middle" font-size="14" font-weight="600" fill="#0a2540">消费决策</text>
+            <rect x="326" y="26" width="92" height="30" rx="8" fill="#fff" opacity=".92"/>
+            <text x="372" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#0a2540">人生选择</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="stat-strip">
+        <div class="stat"><b>29</b><span>咖啡机来源</span></div>
+        <div class="stat"><b>689</b><span>考研主张</span></div>
+        <div class="stat"><b><i>26</i></b><span>组条件组合</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="valueTitle">
+    <div class="section-heading"><h2 id="valueTitle">它替你做的，是那一步归纳</h2></div>
+    <div class="value-grid">
+      <div class="value-card"><span class="num">1</span><h3>拆开</h3><p>把长回答拆成一条条主张，附带使用条件、代价和逐字证据。</p></div>
+      <div class="value-card"><span class="num">2</span><h3>重排</h3><p>你选自己的条件，推荐跟着变——不是又一个固定答案。</p></div>
+      <div class="value-card"><span class="num">3</span><h3>核对</h3><p>每条结论都能点回答主原文。信息不足时留白，不替你猜。</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sceneTitle">
+    <div class="section-heading"><h2 id="sceneTitle">两个场景，一条方法</h2></div>
+    <div class="scene-grid">
+      <a class="scene-card" href="demo.html?scenario=coffee">
+        <div class="tagline">01 · 参数可枚举的消费决策</div>
+        <h3>第一台咖啡机怎么选？</h3>
+        <p>胶囊机还是半自动。每天喝几杯、愿不愿意清洗、想不想自己控制萃取——三个条件让推荐翻转。</p>
+        <div class="meta"><span><b>29</b> 个来源</span><span><b>92</b> 条主张</span><span><b>18</b> 组条件</span></div>
+        <span class="go">进入体验 →</span>
+      </a>
+      <a class="scene-card" href="demo.html?scenario=grad">
+        <div class="tagline">02 · 没有标准答案的人生选择</div>
+        <h3>本科毕业，考研还是直接工作？</h3>
+        <p>专业就业面、家里经济压力、目标岗位学历门槛——同一套结构，完全不同的语义。</p>
+        <div class="meta"><span><b>182</b> 个来源</span><span><b>689</b> 条主张</span><span><b>8</b> 组条件</span></div>
+        <span class="go">进入体验 →</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div><h2>先自己判断，再看它怎么说</h2><p>我们不替你做决定。我们只是让每一条经验都说清楚自己的条件，然后由你来判断哪条属于你。</p></div>
+    <a class="btn btn-primary" href="demo.html">开始体验 <span aria-hidden="true">→</span></a>
+  </div>
+
+  <details class="disclosure">
+    <summary>数据与审核边界</summary>
+    <p>审核为两轮独立 AI 审核加 AI 裁决，不等同真人双人复核；数据为 AI 辅助开发集，非人工黄金集。页面分数是公开规则的相对匹配分，不是概率、准确率或购买保证。展示数字为前端实际导出的已审核主张数：咖啡机 29 来源 / 92 主张，考研 182 来源 / 689 主张。</p>
+  </details>
+
+  <footer class="site-foot">
+    <span class="foot-brand"><img src="assets/logo.svg" alt="" width="22" height="22">知乎选哪边</span>
+    <span class="foot-ip">
+      <img src="assets/kanshan-wave.gif" alt="知乎刘看山" width="44" height="44">
+      <p>刘看山形象来自知乎黑客松官方素材包<br>仅用于本次赛事作品展示</p>
+    </span>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

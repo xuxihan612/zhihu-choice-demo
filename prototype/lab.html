@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用一句话说出你的情况，AI 把这句话翻译成条件并检索实时讨论；排序仍由公开规则在本地完成。">
+<title>自由输入 · 知乎选哪边</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.demo-head{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.demo-head h1{font-size:clamp(30px,3.2vw,40px);max-width:24ch;margin-bottom:14px}
+.demo-head .lede{font-size:15px;max-width:660px}
+header{padding:0;border:none}
+.scene-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:26px}
+.quality-bar{margin-top:26px}
+section{padding-top:56px}
+.section-heading{margin-bottom:20px}
+@media(max-width:760px){.demo-head{padding:32px 0 26px}}
+
+/* ---------- 自由输入实验区 ---------- */
+.live-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 28px 24px;box-shadow:0 2px 10px rgba(10,37,64,.03)}
+.live-panel h2{font-size:22px;letter-spacing:-.02em;margin:0 0 8px}
+.live-panel .live-intro{font-size:15px;color:var(--muted);line-height:1.75;margin:0 0 18px;max-width:720px}
+.live-input{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:14px 16px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);background:#fff}
+.live-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.live-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+.live-actions label{font-size:14px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.live-actions select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+.live-actions .btn{min-height:40px;padding:0 18px;font-size:14.5px}
+.live-link{font-size:14px;color:var(--accent);text-decoration:none;border:none;background:none;padding:0;cursor:pointer;font-family:inherit}
+.live-link:hover{text-decoration:underline}
+.live-status{margin-top:14px;font-size:14.5px;line-height:1.6;min-height:22px;color:var(--faint)}
+.live-status.ok{color:#0a7a4a}
+.live-status.err{color:#b42318}
+.live-status.work{color:var(--accent)}
+.live-block{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.live-block h3{font-size:17px;margin:0;letter-spacing:-.01em}
+.live-block-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.live-tag{font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
+.live-tag.warn{background:#fff4e5;color:#a15c00}
+.live-reason{font-size:14px;color:var(--faint);line-height:1.75;margin:0 0 12px}
+.live-summary{font-size:14.5px;color:var(--muted);margin:0 0 12px}
+.live-conds{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.live-cond{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:11px 13px;background:var(--wash);border-radius:8px;font-size:14.5px}
+.live-cond-key{color:var(--faint);font-size:13.5px}
+.live-cond b{color:var(--ink);font-size:15px}
+.live-cond-quote{color:var(--muted);font-size:13.5px;font-family:"Songti SC","SimSun",serif}
+.live-ok{font-size:12.5px;color:#0a7a4a;font-weight:600}
+.live-sub{margin-top:16px;font-size:14px;color:var(--muted)}
+.live-sub b{color:var(--ink);font-size:14.5px}
+.live-sub ul{margin:8px 0 0;padding-left:20px;line-height:1.85}
+.live-miss{color:#a15c00;font-weight:600}
+.live-empty{font-size:14.5px;color:var(--faint);margin:8px 0 0}
+.live-foot{font-size:13.5px;color:var(--faint);margin:14px 0 0;line-height:1.7}
+.live-items{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.live-item{padding:14px 0;border-top:1px solid var(--hair)}
+.live-item:first-child{border-top:none;padding-top:0}
+.live-item a{font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.55}
+.live-item a:hover{color:var(--accent)}
+.live-item-meta{font-size:13.5px;color:var(--faint);margin:5px 0 7px}
+.live-item p{font-size:14px;color:var(--muted);line-height:1.75;margin:0}
+.live-claims{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}
+.live-claim{background:var(--wash);border-radius:8px;padding:13px 15px;font-size:14px;line-height:1.7}
+.live-claim-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.live-claim b{color:var(--ink)}
+.live-polarity{font-size:12.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:#e8f5ee;color:#0a7a4a}
+.live-polarity.con{background:#fdecea;color:#b42318}
+.live-quote{color:var(--muted);font-family:"Songti SC","SimSun",serif;margin:6px 0}
+.live-claim a{font-size:13.5px;color:var(--accent);text-decoration:none}
+.pill.pill-hit{animation:hit .9s ease}
+@keyframes hit{0%,100%{box-shadow:0 0 0 0 rgba(99,91,255,0)}35%{box-shadow:0 0 0 5px rgba(99,91,255,.22)}}
+@media(max-width:760px){.live-panel{padding:20px 18px}.live-actions{gap:10px}}
+</style>
+</head>
+<body data-page="demo">
+<div class="wrap">
+  <div class="topnav">
+    <span class="brand"><img src="assets/logo.svg" alt="" width="26" height="26">知乎选哪边</span>
+    <nav><a href="index.html">首页</a><a href="demo.html">开始体验</a><a href="lab.html" class="current" aria-current="page">自由输入</a><a href="how.html">如何运作</a><a href="https://github.com/xuxihan612/zhihu-choice-demo" target="_blank" rel="noreferrer">GitHub</a></nav>
+  </div>
+
+  <header>
+    <div class="demo-head">
+      <p class="eyebrow">Free Input · 自由输入</p>
+      <h1 id="title">第一台咖啡机怎么选？</h1>
+      <p class="lede">用一句话说出你的情况。AI 只做两件事：把这句话翻译成下面的条件、去知乎检索相关讨论。排序仍由公开规则在本地完成。</p>
+      <div class="scene-bar">
+        <div><span class="scenario-label">切换场景</span><div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="选择决策问题"></div></div>
+        <div class="stat-strip">
+          <div class="stat"><b id="statSources">29</b><span id="statSourcesLabel">咖啡机来源</span></div>
+          <div class="stat"><b id="statClaims">92</b><span>已审核主张</span></div>
+        </div>
+      </div>
+      <div class="quality-bar">
+        <p class="quality-note" id="qualityNote"></p>
+        <div class="tools">
+          <label class="switch"><input type="checkbox" id="onlyReal"><span id="onlyRealLabel">只看真实亲历经验</span></label>
+          <span id="count"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="liveTitle">
+    <div class="live-panel">
+      <h2 id="liveTitle">先说你的情况，AI 只做翻译</h2>
+      <p class="live-intro">可以随便写，不用按格式。每个条件都必须在你原话里找到逐字片段，找不到就不填——补上去的是幻觉，不是证据。</p>
+      <form id="liveForm">
+        <textarea class="live-input" id="liveText" maxlength="200" placeholder="例如：我一个人住，早上赶时间，每天两杯，机器最好一周洗一次，不想研究参数。"></textarea>
+        <div class="live-actions">
+          <label>理解强度
+            <select id="liveModel" aria-label="选择模型档位">
+              <option value="quick">快速</option>
+              <option value="standard" selected>标准</option>
+              <option value="deep">深度</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="liveSubmit" type="submit">解析并更新推荐</button>
+          <button class="live-link" id="liveExample" type="button" data-text="">换一个例子</button>
+        </div>
+      </form>
+      <div class="live-status" id="liveStatus" role="status" aria-live="polite"></div>
+      <div id="liveResult"></div>
+      <div id="liveEvidence"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="conditionsTitle">
+    <div class="section-heading"><h2 id="conditionsTitle">先对齐你的使用习惯</h2></div>
+    <div class="conds" id="conds"></div>
+  </section>
+
+  <div class="flip" id="flip" role="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <div><span id="flipText">选择条件，推荐会变。</span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="conflict"></div>
+
+  <div class="intercept" id="intercept">
+    <img class="intercept-mascot" src="assets/kanshan-sleep.gif" alt="" width="46" height="46">
+    <h3>我们也会拦下模型：一次真实的补猜记录</h3>
+    <p class="intercept-lead">自由输入走的是同一套纪律：模型给出的每个条件都要拿你原话逐字校验，校验不过就丢掉，页面会告诉你丢了什么。</p>
+    <div class="intercept-grid">
+      <div class="intercept-col before">
+        <b>模型想补上的</b>
+        <p>主张：当事人后悔读完研还是要考公，却额外耗费了三年时间成本。</p>
+        <p class="intercept-fill">目标岗位的学历门槛：<span class="intercept-guess">硬性要求硕士</span> ← 从「考公」二字推断出来的</p>
+      </div>
+      <div class="intercept-col after">
+        <b>实际入库的</b>
+        <p>同一条主张，同一段逐字证据。</p>
+        <p class="intercept-fill">目标岗位的学历门槛：<span class="intercept-blank">未说明</span> ← 原文只写了「后悔」，没写岗位门槛</p>
+      </div>
+    </div>
+    <p class="intercept-quote">原文：“朋友正烦恼未来选导师、写论文的事，她开始后悔，觉得读完研还是要考公，却又耗费了三年的时间成本。”</p>
+    <p class="intercept-note">该场景审核共拒绝 <b>19 条</b>证据不足的主张，未进入展示数据；无法确认的条件一律留白。补上去的是幻觉，不是证据。
+      <a href="https://zhuanlan.zhihu.com/p/1917948116029637031" target="_blank" rel="noreferrer">回知乎原文核对</a></p>
+  </div>
+
+  <details class="disclosure">
+    <summary>数据与审核边界</summary>
+    <p>页面上的推荐分只使用已审核数据，由公开规则在本地计算。自由输入里的实时检索结果单独展示，标注“未审核、未计入推荐分”，不混入已审核数据。审核为两轮独立 AI 审核加 AI 裁决，不等同真人双人复核。未说明的条件一律留白，不让模型补猜。</p>
+  </details>
+
+  <footer class="site-foot">
+    <span class="foot-brand"><img src="assets/logo.svg" alt="" width="22" height="22">知乎选哪边</span>
+    <span class="foot-ip">
+      <img src="assets/kanshan-wave.gif" alt="知乎刘看山" width="44" height="44">
+      <p>刘看山形象来自知乎黑客松官方素材包<br>仅用于本次赛事作品展示</p>
+    </span>
+  </footer>
+</div>
+
+<div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" inert>
+  <div id="drawerBody"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+<script>window.LIVE_API_BASE = "https://1548974950-fbaud4ovir.ap-guangzhou.tencentscf.com";</script>
+<script src="assets/live.js"></script>
+</body>
+</html>

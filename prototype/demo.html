@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="选择你的条件，看推荐如何变化，并核对每条主张的逐字证据与知乎原文。">
+<title>开始体验 · 知乎选哪边</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.demo-head{padding:44px 0 34px;border-bottom:1px solid var(--line)}
+.demo-head h1{font-size:clamp(30px,3.2vw,40px);max-width:24ch;margin-bottom:14px}
+.demo-head .lede{font-size:15px;max-width:660px}
+header{padding:0;border:none}
+.scene-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:26px}
+.quality-bar{margin-top:26px}
+section{padding-top:56px}
+.section-heading{margin-bottom:20px}
+@media(max-width:760px){.demo-head{padding:32px 0 26px}}
+</style>
+</head>
+<body data-page="demo">
+<div class="wrap">
+  <div class="topnav">
+    <span class="brand"><img src="assets/logo.svg" alt="" width="26" height="26">知乎选哪边</span>
+    <nav><a href="index.html">首页</a><a href="demo.html" class="current" aria-current="page">开始体验</a><a href="lab.html">自由输入</a><a href="how.html">如何运作</a><a href="https://github.com/xuxihan612/zhihu-choice-demo" target="_blank" rel="noreferrer">GitHub</a></nav>
+  </div>
+
+  <header>
+    <div class="demo-head">
+      <p class="eyebrow">Interactive Demo · 开始体验</p>
+      <h1 id="title">第一台咖啡机怎么选？</h1>
+      <p class="lede">选几个和你有关的条件，看推荐怎么变。每条结论都能点开答主，核对条件、代价和逐字证据。</p>
+      <div class="scene-bar">
+        <div><span class="scenario-label">切换场景</span><div class="scenario-tabs" id="scenarioTabs" role="tablist" aria-label="选择决策问题"></div></div>
+        <div class="stat-strip">
+          <div class="stat"><b id="statSources">29</b><span id="statSourcesLabel">咖啡机来源</span></div>
+          <div class="stat"><b id="statClaims">92</b><span>已审核主张</span></div>
+        </div>
+      </div>
+      <div class="quality-bar">
+        <p class="quality-note" id="qualityNote"></p>
+        <div class="tools">
+          <label class="switch"><input type="checkbox" id="onlyReal"><span id="onlyRealLabel">只看真实亲历经验</span></label>
+          <span id="count"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="conditionsTitle">
+    <div class="section-heading"><h2 id="conditionsTitle">先对齐你的使用习惯</h2></div>
+    <div class="conds" id="conds"></div>
+  </section>
+
+  <div class="flip" id="flip" role="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <div><span id="flipText">选择条件，推荐会变。</span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div id="conflict"></div>
+
+    <div class="intercept" id="intercept">
+      <img class="intercept-mascot" src="assets/kanshan-sleep.gif" alt="" width="46" height="46">
+      <h3>我们也会拦下模型：一次真实的补猜记录</h3>
+      <p class="intercept-lead">下面这条来自「考研还是工作」场景的真实审核：模型给主张补了一个原文没有交代的条件，程序校验把它拦下，最终数据里该项留白。两个场景用的是同一套审核规则。</p>
+      <div class="intercept-grid">
+        <div class="intercept-col before">
+          <b>模型想补上的</b>
+          <p>主张：当事人后悔读完研还是要考公，却额外耗费了三年时间成本。</p>
+          <p class="intercept-fill">目标岗位的学历门槛：<span class="intercept-guess">硬性要求硕士</span> ← 从「考公」二字推断出来的</p>
+        </div>
+        <div class="intercept-col after">
+          <b>实际入库的</b>
+          <p>同一条主张，同一段逐字证据。</p>
+          <p class="intercept-fill">目标岗位的学历门槛：<span class="intercept-blank">未说明</span> ← 原文只写了「后悔」，没写岗位门槛</p>
+        </div>
+      </div>
+      <p class="intercept-quote">原文：“朋友正烦恼未来选导师、写论文的事，她开始后悔，觉得读完研还是要考公，却又耗费了三年的时间成本。”</p>
+      <p class="intercept-note">该场景审核共拒绝 <b>19 条</b>证据不足的主张，未进入展示数据；无法确认的条件一律留白。补上去的是幻觉，不是证据。
+        <a href="https://zhuanlan.zhihu.com/p/1917948116029637031" target="_blank" rel="noreferrer">回知乎原文核对</a></p>
+    </div>
+
+
+  <details class="disclosure">
+    <summary>数据与审核边界</summary>
+    <p>审核为两轮独立 AI 审核加 AI 裁决，不等同真人双人复核；数据为 AI 辅助开发集。页面分数是公开规则的相对匹配分，不是准确率或购买保证。未说明的条件一律留白，不让模型补猜。想看完整处理链路，请前往<a href="how.html">如何运作</a>。</p>
+  </details>
+
+  <footer class="site-foot">
+    <span class="foot-brand"><img src="assets/logo.svg" alt="" width="22" height="22">知乎选哪边</span>
+    <span class="foot-ip">
+      <img src="assets/kanshan-wave.gif" alt="知乎刘看山" width="44" height="44">
+      <p>刘看山形象来自知乎黑客松官方素材包<br>仅用于本次赛事作品展示</p>
+    </span>
+  </footer>
+</div>
+
+<div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" inert>
+  <div id="drawerBody"></div>
+</div>
+
+
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
