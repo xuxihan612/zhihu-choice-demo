@@ -1,0 +1,13 @@
+{
+  "name": "zhihu-choice-lab-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "知乎选哪边 · 自由输入实验页的 SCF 代理：只做条件翻译与知乎检索，不参与排序",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node ../test/mock-run.mjs"
+  }
+}
