@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "id": "grad",
+  "title": "本科毕业：考研还是直接工作",
+  "question": "本科毕业，是考研还是直接工作？",
+  "question_url": "https://www.zhihu.com/question/2098518930415473125",
+  "_filter_key_note": "coffee_terms_any 是 candidates.py 中的硬编码键名，此处沿用以复用同一条管线，语义为本场景的主题词。",
+  "demo_meta": {
+    "question": "本科毕业，是先考研还是直接工作？",
+    "question_url": "https://www.zhihu.com/question/2098518930415473125"
+  },
+  "kind_labels": {
+    "experience": "真实亲历经验",
+    "guide": "机构或课程推广",
+    "cleaning": "备考方法教程",
+    "other": "其他相关内容"
+  },
+  "options": [
+    {"id": "grad", "label": "考研读研", "aliases": ["考研", "读研", "研究生", "考研上岸", "读硕", "硕士"]},
+    {"id": "work", "label": "直接工作", "aliases": ["直接工作", "直接就业", "先工作", "本科就业", "找工作", "参加工作"]}
+  ],
+  "conditions": {
+    "major": {
+      "label": "本科专业的就业面",
+      "values": {
+        "hard": "专业不好就业（天坑/对口岗位少）",
+        "good": "专业本科就能找到对口工作"
+      },
+      "evidence_terms": {
+        "hard": ["天坑", "不好就业", "难找工作", "对口工作少", "就业面窄", "专业劝退", "找不到对口", "本科没法", "就业差"],
+        "good": ["好就业", "本科就能", "对口工作多", "就业面广", "不缺工作", "本科够用", "好找工作"]
+      }
+    },
+    "money": {
+      "label": "家里的经济压力",
+      "values": {
+        "tight": "需要尽快挣钱养家",
+        "ok": "家里能支撑继续读书"
+      },
+      "evidence_terms": {
+        "tight": ["家庭困难", "经济压力", "需要赚钱", "养家", "供不起", "减轻家里", "家里负担", "急需收入", "弟弟要养", "没钱"],
+        "ok": ["家里支持", "能支撑", "不缺钱", "家庭条件", "父母支持", "经济允许", "不用我养"]
+      }
+    },
+    "goal": {
+      "label": "目标岗位的学历门槛",
+      "values": {
+        "needs_master": "目标岗位硬性要求硕士",
+        "no_need": "目标岗位更看经验与作品"
+      },
+      "evidence_terms": {
+        "needs_master": ["要求硕士", "硕士起步", "学历门槛", "必须研究生", "只招硕士", "硕士学历", "考公", "编制", "进高校", "科研岗", "落户"],
+        "no_need": ["看经验", "看作品", "不看学历", "能力为主", "实习经历", "技术岗", "本科也能", "不要求学历", "经验更重要"]
+      }
+    }
+  },
+  "source_types": {
+    "experience": "作者明确描述自己或可识别他人的真实读研/就业经历与结果",
+    "guide": "考研机构、择校择专业、课程或资料推广类内容",
+    "cleaning": "备考方法、复习规划、上岸技巧等操作教程",
+    "other": "有相关主张，但不属于以上三类"
+  },
+  "filter": {
+    "allowed_hosts": ["zhihu.com", "www.zhihu.com", "zhuanlan.zhihu.com"],
+    "coffee_terms_any": ["考研", "读研", "研究生", "硕士", "就业", "工作", "毕业"],
+    "option_terms_any": ["考研", "读研", "研究生", "硕士", "直接工作", "直接就业", "先工作", "就业"],
+    "min_content_chars": 80,
+    "max_content_chars": 12000
+  },
+  "limits": {
+    "max_claims_per_candidate": 6,
+    "max_evidence_chars": 500,
+    "min_evidence_chars": 4,
+    "min_confidence": 0
+  }
+}

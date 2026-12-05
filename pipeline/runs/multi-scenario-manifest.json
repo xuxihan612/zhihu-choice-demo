@@ -1,0 +1,22 @@
+{
+  "default_scenario": "coffee",
+  "scenarios": {
+    "coffee": {
+      "sources": 29,
+      "claims": 92
+    },
+    "grad": {
+      "sources": 182,
+      "claims": 689
+    }
+  },
+  "bytes": 172162,
+  "lazy_files_bytes": {
+    "data-grad.js": 1135424
+  },
+  "output_sha256": {
+    "D:\\Desktop\\硕士研究生\\研一\\0 AI作品\\0 AI比赛\\5 知乎黑客松湾区共创季\\dist\\data.js": "4d21349c5c33250a6bad4daac33a26eb626861199879d3e7c2fb37474a8d69ab",
+    "D:\\Desktop\\硕士研究生\\研一\\0 AI作品\\0 AI比赛\\5 知乎黑客松湾区共创季\\dist\\data-grad.js": "dc9f6f609b6db90275b0f362ac98e7c4081461527acb8c82ed56288c6e228cd9"
+  },
+  "human_double_review_completed": false
+}
